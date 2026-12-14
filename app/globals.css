@@ -1,26 +1,34 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* Deep Midnight Violet / Obsidian Purple (from IFS logo) */
+  /* Deep Midnight Violet / Obsidian Purple (harmonized with hero portrait) */
   --color-navy-950: #0a0217;
   --color-navy-900: #130529;
   --color-navy-800: #1e0a3d;
   --color-navy-700: #2b1054;
 
-  /* Vibrant IFS Violet (primary brand color from IFS logo) */
+  /* Vibrant IFS Violet */
   --color-ifs-blue: #6d1ee6;
   --color-ifs-blue-hover: #5814c4;
   --color-ifs-blue-soft: #f4eeff;
 
-  /* Inner Spiral Sky-Cyan (from IFS spiral core) */
+  /* Inner Spiral Sky-Cyan */
   --color-ifs-cyan: #0284c7;
   --color-ifs-cyan-light: #5ec8ff;
 
-  /* Clean White & Soft Neutral Surfaces */
+  /* Warm Human-Centered Accents */
+  --color-warm-peach: #fff6f0;
+  --color-warm-amber: #d97706;
+  --color-warm-rose: #be185d;
+  --color-warm-rose-soft: #fdf2f8;
+  --color-warm-emerald: #10b981;
+
+  /* Clean White & Soft Warm Neutral Surfaces */
   --color-surface-0: #ffffff;
-  --color-surface-50: #faf9fd;
+  --color-surface-50: #fbf9fd;
   --color-surface-100: #f3effa;
-  --color-border-subtle: #e7e2f2;
+  --color-surface-warm: #fcf9f7;
+  --color-border-subtle: #e9e3f4;
 
   /* Typography Ink */
   --color-ink-primary: #130529;
@@ -51,14 +59,26 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle radial glow inspired by the IFS logo backdrop */
+/* Soft dual radial glow: midnight violet warmed with subtle sky & rose light */
 .bg-ifs-midnight {
   background-color: #130529;
-  background-image: radial-gradient(
-    circle at 85% 90%,
-    rgba(109, 30, 230, 0.32),
-    transparent 52%
-  );
+  background-image:
+    radial-gradient(
+      circle at 85% 90%,
+      rgba(109, 30, 230, 0.34),
+      transparent 52%
+    ),
+    radial-gradient(
+      circle at 12% 15%,
+      rgba(94, 200, 255, 0.12),
+      transparent 44%
+    );
+}
+
+.card-elevated {
+  box-shadow:
+    0 1px 2px rgba(19, 5, 41, 0.04),
+    0 8px 24px -12px rgba(109, 30, 230, 0.09);
 }
 
 :focus-visible {

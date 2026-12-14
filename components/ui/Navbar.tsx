@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Download, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { NAV_LINKS, PROFILE } from "@/lib/portfolio-data";
@@ -69,14 +70,20 @@ export function Navbar() {
           ))}
         </div>
 
-        {/* Right Resume / CV Pill */}
-        <div className="hidden md:flex items-center">
+        {/* Right Actions: Let's Talk + CV */}
+        <div className="hidden md:flex items-center gap-2.5">
+          <Link
+            href="/#contact"
+            className="inline-flex items-center rounded-full bg-ifs-blue px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-ifs-blue-hover"
+          >
+            Let&apos;s Talk
+          </Link>
           <a
             href={PROFILE.cvPath}
             download={PROFILE.cvFilename}
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-ifs-cyan-light hover:bg-white/10"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-ifs-cyan-light hover:bg-white/10"
           >
-            <span>Download CV</span>
+            <span>CV</span>
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>

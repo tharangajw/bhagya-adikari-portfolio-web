@@ -3,14 +3,20 @@ import {
   Download,
   Mail,
   MapPin,
+  MessageCircle,
   Phone,
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
-import { PROFILE } from "@/lib/portfolio-data";
+import { CONTACT_ROLE_TOPICS, PROFILE } from "@/lib/portfolio-data";
 import { Reveal, SectionHeader } from "@/components/ui/MotionPrimitives";
 
 export function ContactSection() {
-  const socialLinks = [
+  const socialLinks: Array<{
+    label: string;
+    href: string;
+    icon: typeof LinkedInIcon;
+    placeholder: string;
+  }> = [
     {
       label: "LinkedIn",
       href: PROFILE.linkedinUrl,
@@ -31,25 +37,49 @@ export function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7">
             <SectionHeader
-              eyebrow="Contact"
-              title="Let's turn ideas into meaningful solutions."
-              description="Whether you're looking for someone who understands business requirements, supports enterprise systems, or builds reliable software, I'd love to connect."
+              eyebrow="Let's Connect"
+              title="Looking for someone who bridges clients, business teams, and engineering?"
+              description="I'm actively exploring people-oriented roles across Business Analysis, ERP Functional Consulting, Customer Success & Implementation, and Agile Project Delivery. I'd love to have a conversation."
               dark
             />
 
-            <Reveal delay={0.08} className="mt-8 flex flex-wrap items-center gap-4">
+            {/* Quick Role-Topic Conversation Starters */}
+            <Reveal delay={0.06} className="mt-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                Quick conversation starters
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {CONTACT_ROLE_TOPICS.map((topic) => (
+                  <a
+                    key={topic.label}
+                    href={`mailto:${PROFILE.email}?subject=${encodeURIComponent(
+                      topic.subject
+                    )}`}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/18 bg-white/6 px-3.5 py-1.5 text-xs font-medium text-slate-100 transition-colors hover:border-ifs-cyan-light hover:bg-white/12 hover:text-white"
+                  >
+                    <span>{topic.label}</span>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 text-ifs-cyan-light"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.1} className="mt-7 flex flex-wrap items-center gap-4">
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-ifs-blue px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ifs-blue-hover"
+                className="inline-flex items-center gap-2 rounded-xl bg-ifs-blue px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-ifs-blue/25 transition-all hover:bg-ifs-blue-hover hover:-translate-y-0.5"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                <span>Send an Email</span>
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Start a Conversation</span>
               </a>
 
               <a
                 href={PROFILE.cvPath}
                 download={PROFILE.cvFilename}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-ifs-cyan-light hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition-colors hover:border-ifs-cyan-light hover:bg-white/10"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>Download CV</span>
@@ -57,7 +87,7 @@ export function ContactSection() {
             </Reveal>
 
             {/* LinkedIn & GitHub quick buttons */}
-            <Reveal delay={0.12} className="mt-6 flex flex-wrap items-center gap-3">
+            <Reveal delay={0.14} className="mt-6 flex flex-wrap items-center gap-3">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 if (social.href) {
@@ -67,7 +97,7 @@ export function ContactSection() {
                       href={social.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-ifs-cyan-light hover:bg-white/10"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:border-ifs-cyan-light hover:bg-white/10"
                     >
                       <Icon className="h-4 w-4 text-ifs-cyan-light" aria-hidden="true" />
                       <span>{social.label}</span>
@@ -83,7 +113,7 @@ export function ContactSection() {
                       `Request for ${social.label} Profile`
                     )}`}
                     title={social.placeholder}
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-ifs-cyan-light hover:text-white"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-ifs-cyan-light hover:text-white"
                   >
                     <Icon className="h-4 w-4 text-ifs-cyan-light" aria-hidden="true" />
                     <span>{social.label}</span>
@@ -95,7 +125,19 @@ export function ContactSection() {
           </div>
 
           <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="rounded-xl border border-white/15 bg-white/5 divide-y divide-white/10">
+            <div className="rounded-2xl border border-white/15 bg-white/6 backdrop-blur-xs divide-y divide-white/10">
+              <div className="p-5 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                  </span>
+                  <span className="text-xs font-semibold text-emerald-200">
+                    Open to conversations &amp; opportunities
+                  </span>
+                </div>
+              </div>
+
               <a
                 href={`mailto:${PROFILE.email}`}
                 className="flex items-center justify-between gap-4 p-5 hover:bg-white/5 transition-colors group"

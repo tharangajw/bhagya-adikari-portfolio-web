@@ -27,29 +27,32 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${PROFILE.name} — Business Analysis, ERP & Software Engineering Portfolio`,
+  title: `${PROFILE.name} — Business Analysis, ERP Consulting, Customer Success & Agile Delivery`,
   description:
-    "Portfolio of Bhagya Adikari, Undergraduate Trainee Software Engineer at IFS and final-year Software Engineering undergraduate at SLIIT. Specializing in ERP workflows, business requirements analysis, and enterprise software solutions.",
+    "Portfolio of Bhagya Adikari — transitioning from Software Engineering at IFS into people-oriented tech roles including Business Analysis, ERP Functional Consulting, Customer Success, and Agile Delivery.",
   keywords: [
     "Bhagya Adikari",
     "Business Analyst",
     "ERP Functional Consultant",
+    "Customer Success",
+    "Implementation Consultant",
+    "Agile Delivery",
+    "Scrum Master",
     "IFS Cloud",
-    "Software Engineer",
     "SLIIT",
-    "Portfolio",
+    "CIPM ACHRM",
     "Sri Lanka",
   ],
   authors: [{ name: PROFILE.name }],
   openGraph: {
-    title: `${PROFILE.name} — Enterprise ERP, Business Analysis & Software Engineering`,
+    title: `${PROFILE.name} — Bridging People, Business Goals & Practical Technology`,
     description: PROFILE.centralMessage,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PROFILE.name} — Business Analysis, ERP & Software Engineering`,
+    title: `${PROFILE.name} — Business Analysis, ERP Consulting & People-Oriented Tech Roles`,
     description: PROFILE.centralMessage,
   },
 };

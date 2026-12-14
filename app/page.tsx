@@ -17,7 +17,7 @@ export default function HomePage() {
         <HeroSection />
 
         {/* Overlapping Open Source Projects & Volunteering Banner */}
-        <div className="relative z-20 flow-root bg-surface-50">
+        <div className="relative z-20 flow-root bg-surface-warm">
           <div className="mx-auto max-w-4xl px-5 sm:px-8 -mt-16 sm:-mt-20 lg:-mt-24">
             <a
               href="#contact"

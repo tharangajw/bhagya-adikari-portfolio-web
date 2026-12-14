@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ExternalLink, ShieldAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, ShieldAlert, Users } from "lucide-react";
 import { Footer } from "@/components/ui/Footer";
 import { Navbar } from "@/components/ui/Navbar";
 import { PROFILE, PROJECTS } from "@/lib/portfolio-data";
@@ -86,6 +86,21 @@ export default async function ProjectDetailPage({
                 sizes="(max-width: 1024px) 100vw, 1024px"
                 className="object-cover"
               />
+            </div>
+
+            {/* Stakeholder & People Impact */}
+            <div className="rounded-2xl border border-ifs-blue/20 bg-gradient-to-r from-ifs-blue-soft/75 via-surface-50 to-warm-peach/70 p-6 sm:p-7 flex items-start gap-4">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-ifs-blue shadow-xs shrink-0">
+                <Users className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div>
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-ifs-blue">
+                  People &amp; Stakeholder Impact
+                </h2>
+                <p className="mt-1.5 text-base font-medium text-navy-900 leading-relaxed">
+                  {project.stakeholderValue}
+                </p>
+              </div>
             </div>
 
             {/* Problem & Solution */}
